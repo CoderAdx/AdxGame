@@ -1,0 +1,259 @@
+:root {
+            --orange: #f97316;
+            --orange-glow: rgba(249, 115, 22, 0.35);
+        }
+
+        html,
+        body {
+            background-color: #020203;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .font-mono-game {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .font-display {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--orange);
+        }
+
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+            background-size: 38px 38px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.25), 0 0 24px -4px var(--orange-glow);
+        }
+
+        .glow-orange-strong {
+            box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4), 0 0 40px -2px var(--orange-glow);
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(250%);
+            }
+        }
+
+        .shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 30%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: shimmer 2.6s ease-in-out infinite;
+        }
+
+        .mission-card {
+            transition: border-color .25s ease, background-color .25s ease, transform .15s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .expand-panel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height .35s ease, opacity .3s ease;
+        }
+
+        .expand-panel.open {
+            max-height: 220px;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+
+        .check-box {
+            width: 1.65rem;
+            height: 1.65rem;
+            border: 2px solid #52525b;
+            border-radius: 0.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s ease;
+            flex-shrink: 0;
+            cursor: pointer;
+            background: #0a0a0b;
+        }
+
+        .check-box.checked {
+            background: var(--orange);
+            border-color: var(--orange);
+            box-shadow: 0 0 14px -1px var(--orange-glow);
+        }
+
+        .check-box svg {
+            opacity: 0;
+            transform: scale(.5);
+            transition: all .15s ease;
+        }
+
+        .check-box.checked svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .danger-box {
+            width: 1.65rem;
+            height: 1.65rem;
+            border: 2px solid #7f1d1d;
+            border-radius: 0.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s ease;
+            flex-shrink: 0;
+            cursor: pointer;
+            background: #1a0a0a;
+        }
+
+        .danger-box.failed {
+            background: #dc2626;
+            border-color: #dc2626;
+            box-shadow: 0 0 16px -1px rgba(220, 38, 38, 0.6);
+        }
+
+        .danger-box svg {
+            opacity: 0;
+            transform: scale(.5);
+            transition: all .15s ease;
+        }
+
+        .danger-box.failed svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes pulse-danger {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+            }
+        }
+
+        .danger-pulse {
+            animation: pulse-danger 1.8s ease-in-out infinite;
+        }
+
+        @keyframes flash-loss {
+            0% {
+                transform: scale(1);
+            }
+
+            30% {
+                transform: scale(1.15);
+                color: #ef4444;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .flash-loss {
+            animation: flash-loss .5s ease;
+        }
+
+        @keyframes pop-points {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(.9);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateY(-6px) scale(1.05);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-26px) scale(1);
+            }
+        }
+
+        .pop-points {
+            animation: pop-points 1.1s ease forwards;
+        }
+
+        .heat-cell {
+            position: relative;
+        }
+
+        .heat-cell .tip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: #18181b;
+            border: 1px solid #f97316;
+            color: #fafafa;
+            font-size: 0.68rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .15s ease, transform .15s ease;
+            z-index: 20;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .heat-cell:hover .tip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .heat-cell .tip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #f97316;
+        }
+
+        textarea#diario:focus {
+            outline: none;
+        }
+
+        .clip-corner {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }

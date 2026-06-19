@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdxGame // Painel de Rotina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel=" preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="
+        https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class=" text-slate-200 min-h-screen pb-20">
+
+    <header class="relative border-b border-orange-500/20 overflow-hidden">
+        <div class="absolute inset-0 bg-grid"></div>
+        <div class="absolute -top-24 right-0 w-[28rem] h-[28rem] bg-orange-600/10 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-8">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-11 h-11 rounded-lg bg-orange-500 flex items-center justify-center glow-orange-strong clip-corner">
+                        <span class="font-mono-game font-extrabold text-black text-lg">AX</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white leading-none">
+                            ADX<span class="text-orange-500">GAME</span>
+                        </h1>
+                        <p
+                            class="text-[0.68rem] sm:text-xs text-slate-500 font-mono-game tracking-widest uppercase mt-0.5">
+                            painel de rotina // temporada real</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center gap-2 text-xs font-mono-game text-slate-400 border border-slate-800 rounded-full px-3 py-1.5 bg-slate-950/60">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                    <span id="data-hoje">Dia Selecionado: --/--</span>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col lg:flex-row items-stretch gap-6">
+                <div
+                    class="flex-1 bg-slate-950/70 border border-orange-500/30 rounded-2xl p-6 sm:p-8 glow-orange relative overflow-hidden">
+                    <div class="flex items-end justify-between flex-wrap gap-3 relative z-10">
+                        <div>
+                            <p class="text-xs font-mono-game uppercase tracking-[0.2em] text-orange-500/80 mb-1">
+                                Pontuação Mensal</p>
+                            <div class="flex items-baseline gap-2 relative">
+                                <span id="pontos-atuais"
+                                    class="font-mono-game font-extrabold text-5xl sm:text-7xl text-white leading-none tabular-nums">0</span>
+                                <span class="text-slate-500 font-mono-game text-2xl sm:text-3xl font-bold">/ 192</span>
+                                <span id="pontos-flutuante"
+                                    class="absolute -top-4 right-0 text-sm font-mono-game font-bold"></span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-mono-game uppercase tracking-[0.2em] text-slate-500 mb-1">Rank do mês
+                            </p>
+                            <p id="rank-label" class="font-display font-bold text-xl text-orange-400">Recruta</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 relative z-10">
+                        <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                            <div id="barra-progresso"
+                                class="relative h-full bg-gradient-to-r from-orange-600 to-orange-400 rounded-full shimmer transition-all duration-500"
+                                style="width: 0%;"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-[0.7rem] font-mono-game text-slate-500">
+                            <span id="porcentagem-label">0% concluído</span>
+                            <span id="meta-label">Meta: 192 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 lg:w-64">
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                        <p class="text-[0.65rem] font-mono-game uppercase text-slate-500 tracking-wider">Foco do Dia</p>
+                        <p id="stat-sequencia" class="font-mono-game font-bold text-lg text-white mt-1">Dia <span
+                                id="label-dia-foco">1</span></p>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                        <p class="text-[0.65rem] font-mono-game uppercase text-slate-500 tracking-wider">Progresso Dia
+                        </p>
+                        <p id="stat-hoje" class="font-mono-game font-bold text-2xl text-white mt-1">0<span
+                                class="text-sm text-slate-500" id="total-atividades-label">/7</span></p>
+                    </div>
+                    <div
+                        class="bg-slate-950/70 border border-red-900/40 rounded-xl p-4 col-span-2 flex items-center justify-between">
+                        <div>
+                            <p class="text-[0.65rem] font-mono-game uppercase text-red-500/80 tracking-wider">
+                                Penalidades Ativas</p>
+                            <p id="stat-penalidades" class="font-mono-game font-bold text-xl text-red-400 mt-0.5">0 pts
+                            </p>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-red-600/60" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 mt-10 space-y-10">
+
+        <section>
+            <div class="flex items-center gap-3 mb-4">
+                <h2 class="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-wide">Missões Diárias
+                </h2>
+                <div class="flex-1 h-px bg-gradient-to-r from-orange-500/40 to-transparent"></div>
+                <span class="text-xs font-mono-game text-slate-500" id="recompensas-label">+1 PT cada</span>
+            </div>
+            <div id="grid-missoes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section>
+            <div class="flex items-center gap-3 mb-4">
+                <h2 class="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-wide">Calendário de
+                    Conquistas</h2>
+                <div class="flex-1 h-px bg-gradient-to-r from-orange-500/40 to-transparent"></div>
+                <span class="text-xs font-mono-game text-slate-500">Temporada Atual</span>
+            </div>
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div id="grid-calendario" class="grid grid-cols-7 gap-2 sm:gap-2.5"></div>
+                <div class="flex items-center gap-5 mt-5 text-[0.7rem] font-mono-game text-slate-400">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500"></span>
+                        Sucesso (Mais de 5 tarefas)</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-600"></span> Falha
+                        (Menos de 5 tarefas)</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-800"></span> Sem
+                        Dados / Futuro</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex items-center gap-3 mb-4">
+                <h2 class="font-display font-bold text-lg sm:text-xl text-white uppercase tracking-wide">Diário de Bordo
+                </h2>
+                <div class="flex-1 h-px bg-gradient-to-r from-orange-500/40 to-transparent"></div>
+                <span class="text-xs font-mono-game text-slate-500" id="contador-chars">0 caracteres</span>
+            </div>
+            <div class="bg-slate-950/60 border border-orange-500/25 rounded-2xl p-1.5 glow-orange">
+                <textarea id="diario" rows="5"
+                    placeholder="Registre aqui como foi sua rotina hoje: o que funcionou, o que travou..."
+                    class="w-full bg-[#0a0a0c] text-slate-200 placeholder-slate-600 rounded-xl p-4 resize-none border border-slate-800 focus:border-orange-500 transition-colors font-mono-game text-sm leading-relaxed"></textarea>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-5 sm:px-8 mt-12 mb-4">
+        <p class="text-center text-[0.7rem] font-mono-game text-slate-600 tracking-wider">ADXGAME // dados sincronizados
+            via LocalStorage</p>
+    </footer>
+
+    <script>
+        const DIAS_NO_MES = 30;
+        const OFFSET_SEMANA_DIA_1 = 1; // 1 = Segunda-feira
+        const PENALIDADE_FALHA = 100;
+
+        let diaSelecionado = new Date().getDate() <= DIAS_NO_MES ? new Date().getDate() : 1;
+
+        const MISSOES = [
+            { id: "dieta", nome: "Fazer a Dieta", emoji: "🍏", tipo: "comum" },
+            { id: "forca", nome: "Treino de Força", emoji: "🏋️", tipo: "comum", extra: true },
+            { id: "cardio", nome: "Fazer o Cardio", emoji: "🏃", tipo: "comum", extra: true },
+            { id: "estudo", nome: "Estudar", emoji: "📚", tipo: "comum" },
+            { id: "agua", nome: "Hidratação", emoji: "💧", tipo: "comum" },
+            { id: "doce", nome: "Não Comer Doce", emoji: "❌", tipo: "punicao" },
+            { id: "lanche", nome: "Não Comer Lanche", emoji: "❌", tipo: "punicao" },
+        ];
+
+        // Inicializa o banco de dados local caso esteja vazio
+        if (!localStorage.getItem("adx_game_db")) {
+            localStorage.setItem("adx_game_db", JSON.stringify({}));
+        }
+
+        function getDB() {
+            return JSON.parse(localStorage.getItem("adx_game_db"));
+        }
+
+        function saveDB(db) {
+            localStorage.setItem("adx_game_db", JSON.stringify(db));
+        }
+
+        function getDiaData(dia) {
+            const db = getDB();
+            if (!db[dia]) {
+                db[dia] = {
+                    atividades: { dieta: false, forca: false, cardio: false, estudo: false, agua: false, doce: false, lanche: false },
+                    metricas: { forca: { tempo: "", pausa: "" }, cardio: { tempo: "", pausa: "" } },
+                    nota: ""
+                };
+            }
+            return db[dia];
+        }
+
+        function salvarDiaData(dia, data) {
+            const db = getDB();
+            db[dia] = data;
+            saveDB(db);
+            renderizarCalendario();
+            atualizarDashboardPontos();
+        }
+
+        function ehDomingo(dia) {
+            return (dia - 1 + OFFSET_SEMANA_DIA_1) % 7 === 0;
+        }
+
+        function calcularMetasETotaisDoDia(dia, data) {
+            const dingo = ehDomingo(dia);
+            let totalAtividadesNoDia = dingo ? 6 : 7;
+            let feitas = 0;
+            let penalidadeAcumulada = 0;
+            let pontuacaoBrutaDoDia = 0;
+
+            MISSOES.forEach(m => {
+                if (dingo && m.id === "forca") return;
+
+                if (m.tipo === "comum") {
+                    if (data.atividades[m.id]) {
+                        feitas++;
+                        pontuacaoBrutaDoDia += 1;
+                    }
+                } else if (m.tipo === "punicao") {
+                    if (!data.atividades[m.id]) { // se FALSE, significa que NÃO falhou (sucesso)
+                        feitas++;
+                    } else {
+                        penalidadeAcumulada += PENALIDADE_FALHA;
+                        pontuacaoBrutaDoDia -= PENALIDADE_FALHA;
+                    }
+                }
+            });
+
+            return { feitas, total: totalAtividadesNoDia, penalidade: penalidadeAcumulada, pontosDia: pontuacaoBrutaDoDia };
+        }
+
+        function calcularPontuacaoMensalTotal() {
+            let pontosAcumulados = 0;
+            let metaMensalMaxima = 0;
+
+            for (let d = 1; d <= DIAS_NO_MES; d++) {
+                const totalAtividadesDoDia = ehDomingo(d) ? 6 : 7;
+                metaMensalMaxima += totalAtividadesDoDia;
+
+                const db = getDB();
+                if (db[d]) {
+                    const { pontosDia } = calcularMetasETotaisDoDia(d, db[d]);
+                    pontosAcumulados += pontosDia;
+                }
+            }
+            if (pontosAcumulados < 0) pontosAcumulados = 0;
+            return { atual: pontosAcumulados, max: metaMensalMaxima };
+        }
+
+        function renderizarMissoes() {
+            const grid = document.getElementById("grid-missoes");
+            grid.innerHTML = "";
+            const data = getDiaData(diaSelecionado);
+            const dingo = ehDomingo(diaSelecionado);
+
+            document.getElementById("data-hoje").textContent = `Dia Selecionado: ${diaSelecionado.toString().padStart(2, '0')} / 06`;
+            document.getElementById("label-dia-foco").textContent = diaSelecionado;
+
+            MISSOES.forEach(missao => {
+                if (dingo && missao.id === "forca") return;
+
+                const card = document.createElement("div");
+                const ativa = data.atividades[missao.id];
+
+                card.className = `mission-card relative rounded-2xl p-4 sm:p-5 border ${missao.tipo === "punicao"
+                    ? (ativa ? "border-red-600 bg-red-950/30 danger-pulse" : "border-slate-800 bg-slate-950/60")
+                    : (ativa ? "border-orange-500/60 bg-orange-500/5" : "border-slate-800 bg-slate-950/60")
+                    }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl shrink-0">${missao.emoji}</span>
+                            <div class="min-w-0">
+                                <p class="font-display font-semibold text-sm sm:text-base text-white leading-tight truncate">${missao.nome}</p>
+                                <p class="text-[0.65rem] font-mono-game uppercase tracking-wider ${missao.tipo === 'punicao' ? 'text-red-500/70' : 'text-slate-500'}">
+                                    ${missao.tipo === "punicao" ? `risco: -${PENALIDADE_FALHA} pts` : `+1 pt`}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="${missao.tipo === 'punicao' ? 'danger-box' : 'check-box'} ${missao.tipo === 'punicao' ? (ativa ? 'failed' : '') : (ativa ? 'checked' : '')}" data-id="${missao.id}" data-tipo="${missao.tipo}" role="button">
+                            ${missao.tipo === 'punicao'
+                        ? `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>`
+                        : `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+                    }
+                        </div>
+                    </div>
+                    ${missao.tipo === "punicao" ? `<p class="mt-3 text-[0.7rem] font-mono-game ${ativa ? 'text-red-400' : 'text-slate-600'} leading-snug">${ativa ? "⚠ Falha registrada — penalidade aplicada." : "Marque APENAS se você quebrar a regra hoje."}</p>` : ""}
+                    ${missao.extra ? `
+                        <div id="extra-${missao.id}" class="expand-panel ${ativa ? 'open' : ''}">
+                            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800/80">
+                                <div>
+                                    <label class="block text-[0.62rem] font-mono-game uppercase text-slate-500 mb-1">Tempo feito (min)</label>
+                                    <input type="number" min="0" data-extra-id="${missao.id}" data-campo="tempo" value="${data.metricas[missao.id]?.tempo || ''}" class="w-full bg-[#0a0a0c] border border-slate-700 focus:border-orange-500 rounded-lg px-2.5 py-1.5 text-sm font-mono-game text-white outline-none transition-colors" placeholder="0">
+                                </div>
+                                <div>
+                                    <label class="block text-[0.62rem] font-mono-game uppercase text-slate-500 mb-1">Pausa (seg)</label>
+                                    <input type="number" min="0" data-extra-id="${missao.id}" data-campo="pausa" value="${data.metricas[missao.id]?.pausa || ''}" class="w-full bg-[#0a0a0c] border border-slate-700 focus:border-orange-500 rounded-lg px-2.5 py-1.5 text-sm font-mono-game text-white outline-none transition-colors" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+                    ` : ""}
+                `;
+                grid.appendChild(card);
+            });
+
+            grid.querySelectorAll("[data-id]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.dataset.id;
+                    data.atividades[id] = !data.atividades[id];
+                    salvarDiaData(diaSelecionado, data);
+                    renderizarMissoes();
+                    dispararFeedbackPontos(btn.dataset.tipo, data.atividades[id]);
+                });
+            });
+
+            grid.querySelectorAll("[data-extra-id]").forEach(input => {
+                input.addEventListener("input", (e) => {
+                    const id = input.dataset.extraId;
+                    const campo = input.dataset.campo;
+                    data.metricas[id][campo] = e.target.value;
+                    salvarDiaData(diaSelecionado, data);
+                });
+            });
+        }
+
+        function dispararFeedbackPontos(tipo, novoEstado) {
+            const el = document.getElementById("pontos-flutuante");
+            const pontosEl = document.getElementById("pontos-atuais");
+            let delta = 0;
+
+            if (tipo === "comum") delta = novoEstado ? 1 : -1;
+            else delta = novoEstado ? -PENALIDADE_FALHA : PENALIDADE_FALHA;
+
+            if (delta === 0) return;
+
+            el.textContent = (delta > 0 ? "+" : "") + delta;
+            el.className = `absolute -top-4 right-0 text-sm font-mono-game font-bold pop-points ${delta > 0 ? "text-emerald-400" : "text-red-500"}`;
+
+            if (delta <= -PENALIDADE_FALHA) {
+                pontosEl.classList.remove("flash-loss");
+                void pontosEl.offsetWidth;
+                pontosEl.classList.add("flash-loss");
+            }
+
+            void el.offsetWidth;
+            el.style.animation = "none";
+            requestAnimationFrame(() => { el.style.animation = ""; });
+        }
+
+        function atualizarDashboardPontos() {
+            const score = calcularPontuacaoMensalTotal();
+            document.getElementById("pontos-atuais").textContent = score.atual;
+            document.querySelector("#pontos-atuais + span").textContent = `/ ${score.max}`;
+            document.getElementById("meta-label").textContent = `Meta: ${score.max} pts`;
+
+            const pct = score.max > 0 ? Math.min(100, Math.round((score.atual / score.max) * 100)) : 0;
+            document.getElementById("barra-progresso").style.width = pct + "%";
+            document.getElementById("porcentagem-label").textContent = `${pct}% concluído`;
+
+            let rank = "Recruta";
+            if (pct >= 90) rank = "Lendário";
+            else if (pct >= 70) rank = "Elite";
+            else if (pct >= 50) rank = "Operador";
+            else if (pct >= 25) rank = "Aprendiz";
+            document.getElementById("rank-label").textContent = rank;
+
+            const dataAtual = getDiaData(diaSelecionado);
+            const statusDia = calcularMetasETotaisDoDia(diaSelecionado, dataAtual);
+
+            document.getElementById("stat-hoje").innerHTML = `${statusDia.feitas}<span class="text-sm text-slate-500">/${statusDia.total}</span>`;
+            document.getElementById("stat-penalidades").textContent = `${statusDia.penalidade} pts`;
+            document.getElementById("recompensas-label").textContent = ehDomingo(diaSelecionado) ? "Domingo: 6 atividades" : "Dias de semana: 7 atividades";
+        }
+
+        function renderizarCalendario() {
+            const grid = document.getElementById("grid-calendario");
+            grid.innerHTML = "";
+
+            const labelsSemana = ["D", "S", "T", "Q", "Q", "S", "S"];
+            labelsSemana.forEach(l => {
+                const cab = document.createElement("div");
+                cab.className = "text-center text-[0.6rem] font-mono-game text-slate-600 mb-1 font-bold";
+                cab.textContent = l;
+                grid.appendChild(cab);
+            });
+
+            for (let i = 0; i < OFFSET_SEMANA_DIA_1; i++) {
+                grid.appendChild(document.createElement("div"));
+            }
+
+            const db = getDB();
+
+            for (let dia = 1; dia <= DIAS_NO_MES; dia++) {
+                const cel = document.createElement("div");
+                cel.className = "heat-cell aspect-square rounded-md cursor-pointer flex items-center justify-center text-[0.6rem] font-mono-game transition-all hover:scale-110";
+
+                let corClasse = "bg-slate-800 text-slate-500 border border-transparent";
+                let tooltipTexto = `Dia ${dia}: Sem registros`;
+
+                if (db[dia]) {
+                    const { feitas, total } = calcularMetasETotaisDoDia(dia, db[dia]);
+                    const sucesso = feitas >= 5;
+                    corClasse = sucesso ? "bg-emerald-500 text-emerald-950 font-bold" : "bg-red-600 text-red-950 font-bold";
+                    tooltipTexto = `Dia ${dia}: ${feitas}/${total} concluídas`;
+                }
+
+                if (dia === diaSelecionado) {
+                    cel.classList.add("ring-2", "ring-orange-500", "ring-offset-1", "ring-offset-slate-950");
+                }
+
+                cel.className += " " + corClasse;
+                cel.innerHTML = `<span class="pointer-events-none">${dia}</span><span class="tip">${tooltipTexto}</span>`;
+
+                cel.addEventListener("click", () => {
+                    diaSelecionado = dia;
+                    renderizarMissoes();
+                    atualizarDashboardPontos();
+                    carregarDiario();
+                });
+
+                grid.appendChild(cel);
+            }
+        }
+
+        function carregarDiario() {
+            const data = getDiaData(diaSelecionado);
+            const tx = document.getElementById("diario");
+            tx.value = data.nota || "";
+            document.getElementById("contador-chars").textContent = `${tx.value.length} caracteres`;
+        }
+
+        document.getElementById("diario").addEventListener("input", (e) => {
+            const data = getDiaData(diaSelecionado);
+            data.nota = e.target.value;
+            document.getElementById("contador-chars").textContent = `${e.target.value.length} caracteres`;
+            salvarDiaData(diaSelecionado, data);
+        });
+
+        // --- Inicialização ---
+        renderizarMissoes();
+        renderizarCalendario();
+        atualizarDashboardPontos();
+        carregarDiario();
+    </script>
+</body>
+
+</html>
